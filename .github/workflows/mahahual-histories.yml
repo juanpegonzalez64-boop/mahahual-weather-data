@@ -1,5 +1,8 @@
 name: Mahahual histories
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/mahahual-histories.yml']
   schedule:
     - cron: '35 * * * *'
   workflow_dispatch:
