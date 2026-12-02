@@ -2,6 +2,9 @@ name: Test Mahahual histories
 on:
   push:
     branches: [test-mahahual-histories]
+  pull_request:
+    branches: [main]
+    paths: ['scripts/mahahual_histories.py', '.github/workflows/test-mahahual-histories.yml']
 permissions:
   contents: read
 jobs:
