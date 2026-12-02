@@ -1,0 +1,25 @@
+name: Test Mahahual histories
+on:
+  push:
+    branches: [test-mahahual-histories]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate and verify histories
+        run: |
+          python3 scripts/mahahual_histories.py
+          sha256sum mahahual-pressure-history.json mahahual-marine-history.json > /tmp/history.sha
+          python3 scripts/mahahual_histories.py
+          sha256sum -c /tmp/history.sha
+          python3 - <<'PY'
+          import json
+          for name in ("pressure","marine"):
+              d=json.load(open(f"mahahual-{name}-history.json"))
+              assert len(d["records"]) >= 1
+              print(name, d["records"][-1])
+          PY
