@@ -4,16 +4,19 @@ on:
     branches: [test-marine-integration]
     paths: ['.github/workflows/marine-test.yml']
 permissions:
-  contents: read
+  contents: write
 jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: test-marine-integration
       - name: Fetch and validate marine forecast
         run: |
           python3 - <<'PY'
-          import json, urllib.request, datetime
+          import json, urllib.request, datetime, pathlib, math
           url = "https://marine-api.open-meteo.com/v1/marine?latitude=18.65847&longitude=-87.72628&hourly=wave_height%2Cwave_direction%2Cwave_period%2Cwind_wave_height%2Cswell_wave_height&timezone=America%2FCancun&forecast_days=3"
           with urllib.request.urlopen(url, timeout=30) as response:
               d = json.load(response)
@@ -21,6 +24,17 @@ jobs:
           h = d["hourly"]
           assert len(h["time"]) == 72
           for key in ("wave_height","wave_direction","wave_period","wind_wave_height","swell_wave_height"):
-              assert len(h[key]) == 72 and all(isinstance(v,(int,float)) for v in h[key])
-          print(json.dumps({"retrievedAtUtc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"forecast":d}))
+              assert len(h[key]) == 72 and all(isinstance(v,(int,float)) and math.isfinite(v) for v in h[key])
+          assert d["timezone"] == "America/Cancun"
+          out = dict(status="operational", source="Open-Meteo Marine", requestedLatitude=18.65847, requestedLongitude=-87.72628, generatedAtUtc=datetime.datetime.now(datetime.timezone.utc).isoformat(), **d)
+          pathlib.Path("mahahual-marine.json").write_text(json.dumps(out, indent=2, allow_nan=False)+"\n")
           PY
+      - name: Commit only marine data to experimental branch
+        run: |
+          test "$(git branch --show-current)" = test-marine-integration
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- mahahual-marine.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update experimental marine forecast"
+          git push origin HEAD:refs/heads/test-marine-integration
