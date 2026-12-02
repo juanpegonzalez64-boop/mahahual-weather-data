@@ -1,0 +1,36 @@
+name: Mahahual histories
+on:
+  schedule:
+    - cron: '35 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: mahahual-histories
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Regenerate against latest main and retry non-fast-forward pushes
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 scripts/mahahual_histories.py
+            git add -- mahahual-pressure-history.json mahahual-marine-history.json
+            git diff --cached --quiet && exit 0
+            git commit -m 'Update Mahahual histories'
+            if git push origin HEAD:refs/heads/main; then exit 0; fi
+            sleep $((attempt * 3))
+          done
+          exit 1
