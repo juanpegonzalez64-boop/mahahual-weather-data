@@ -3,7 +3,7 @@
   "status": "operational",
   "location": "Mahahual, Quintana Roo, Mexico",
   "timezone": "America/Cancun",
-  "generatedAtUtc": "2026-12-19T07:10:10.157Z",
+  "generatedAtUtc": "2026-12-19T07:20:10.476Z",
   "source": {
     "provider": "Open-Meteo",
     "model": "best_match",
@@ -16,21 +16,21 @@
       "toHours": 6,
       "temperatureMinC": 22.3,
       "temperatureMaxC": 28,
-      "humidityMaxPct": 96,
+      "humidityMaxPct": 98,
       "precipProbabilityMaxPct": 33,
       "precipitationTotalMm": 0,
       "cloudCoverAvgPct": 55,
       "windSpeedMaxKmh": 16.5,
       "windGustMaxKmh": 39.2,
       "shortwaveRadiationMaxWm2": 648,
-      "capeMaxJkg": 20
+      "capeMaxJkg": 60
     },
     "hours6to24": {
       "fromHours": 6,
       "toHours": 24,
       "temperatureMinC": 22.6,
       "temperatureMaxC": 27.8,
-      "humidityMaxPct": 78,
+      "humidityMaxPct": 80,
       "precipProbabilityMaxPct": 16,
       "precipitationTotalMm": 0,
       "cloudCoverAvgPct": 72.22222222222223,
@@ -44,24 +44,24 @@
       "toHours": 48,
       "temperatureMinC": 23,
       "temperatureMaxC": 28.7,
-      "humidityMaxPct": 82,
+      "humidityMaxPct": 80,
       "precipProbabilityMaxPct": 10,
       "precipitationTotalMm": 0,
       "cloudCoverAvgPct": 38.583333333333336,
       "windSpeedMaxKmh": 15.9,
       "windGustMaxKmh": 37.4,
       "shortwaveRadiationMaxWm2": 562,
-      "capeMaxJkg": 20
+      "capeMaxJkg": 10
     }
   },
   "hourly": [
     {
       "time": "2026-12-19T00:00",
       "temperatureC": 23,
-      "humidityPct": 98,
+      "humidityPct": 99,
       "precipProbabilityPct": 27,
-      "precipitationMm": 0,
-      "rainMm": 0,
+      "precipitationMm": 0.1,
+      "rainMm": 0.1,
       "showersMm": 0,
       "cloudCoverPct": 100,
       "cloudLowPct": 2,
@@ -78,8 +78,8 @@
       "temperatureC": 22.9,
       "humidityPct": 99,
       "precipProbabilityPct": 24,
-      "precipitationMm": 0,
-      "rainMm": 0,
+      "precipitationMm": 0.4,
+      "rainMm": 0.4,
       "showersMm": 0,
       "cloudCoverPct": 100,
       "cloudLowPct": 7,
@@ -89,15 +89,15 @@
       "windDirectionDeg": 343,
       "windGustKmh": 20.5,
       "shortwaveRadiationWm2": 0,
-      "capeJkg": 50
+      "capeJkg": 90
     },
     {
       "time": "2026-12-19T02:00",
       "temperatureC": 22.9,
       "humidityPct": 99,
       "precipProbabilityPct": 23,
-      "precipitationMm": 0,
-      "rainMm": 0,
+      "precipitationMm": 0.5,
+      "rainMm": 0.5,
       "showersMm": 0,
       "cloudCoverPct": 100,
       "cloudLowPct": 23,
@@ -107,15 +107,15 @@
       "windDirectionDeg": 346,
       "windGustKmh": 19.8,
       "shortwaveRadiationWm2": 0,
-      "capeJkg": 70
+      "capeJkg": 140
     },
     {
       "time": "2026-12-19T03:00",
       "temperatureC": 22.8,
-      "humidityPct": 98,
+      "humidityPct": 100,
       "precipProbabilityPct": 24,
-      "precipitationMm": 0,
-      "rainMm": 0,
+      "precipitationMm": 0.3,
+      "rainMm": 0.3,
       "showersMm": 0,
       "cloudCoverPct": 100,
       "cloudLowPct": 41,
@@ -130,10 +130,10 @@
     {
       "time": "2026-12-19T04:00",
       "temperatureC": 22.7,
-      "humidityPct": 97,
+      "humidityPct": 99,
       "precipProbabilityPct": 24,
-      "precipitationMm": 0,
-      "rainMm": 0,
+      "precipitationMm": 0.1,
+      "rainMm": 0.1,
       "showersMm": 0,
       "cloudCoverPct": 100,
       "cloudLowPct": 41,
@@ -143,15 +143,15 @@
       "windDirectionDeg": 336,
       "windGustKmh": 22.7,
       "shortwaveRadiationWm2": 0,
-      "capeJkg": 80
+      "capeJkg": 110
     },
     {
       "time": "2026-12-19T05:00",
       "temperatureC": 22.5,
-      "humidityPct": 96,
+      "humidityPct": 99,
       "precipProbabilityPct": 23,
-      "precipitationMm": 0,
-      "rainMm": 0,
+      "precipitationMm": 0.1,
+      "rainMm": 0.1,
       "showersMm": 0,
       "cloudCoverPct": 100,
       "cloudLowPct": 14,
@@ -161,12 +161,12 @@
       "windDirectionDeg": 334,
       "windGustKmh": 23.8,
       "shortwaveRadiationWm2": 0,
-      "capeJkg": 20
+      "capeJkg": 80
     },
     {
       "time": "2026-12-19T06:00",
       "temperatureC": 22.3,
-      "humidityPct": 97,
+      "humidityPct": 99,
       "precipProbabilityPct": 22,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -179,12 +179,12 @@
       "windDirectionDeg": 343,
       "windGustKmh": 23.8,
       "shortwaveRadiationWm2": 0,
-      "capeJkg": 100
+      "capeJkg": 90
     },
     {
       "time": "2026-12-19T07:00",
       "temperatureC": 22.2,
-      "humidityPct": 97,
+      "humidityPct": 99,
       "precipProbabilityPct": 22,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -197,12 +197,12 @@
       "windDirectionDeg": 354,
       "windGustKmh": 25.2,
       "shortwaveRadiationWm2": 0,
-      "capeJkg": 90
+      "capeJkg": 50
     },
     {
       "time": "2026-12-19T08:00",
       "temperatureC": 22.3,
-      "humidityPct": 96,
+      "humidityPct": 98,
       "precipProbabilityPct": 26,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -215,12 +215,12 @@
       "windDirectionDeg": 344,
       "windGustKmh": 27.4,
       "shortwaveRadiationWm2": 18,
-      "capeJkg": 20
+      "capeJkg": 60
     },
     {
       "time": "2026-12-19T09:00",
       "temperatureC": 22.9,
-      "humidityPct": 94,
+      "humidityPct": 96,
       "precipProbabilityPct": 31,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -238,7 +238,7 @@
     {
       "time": "2026-12-19T10:00",
       "temperatureC": 24.5,
-      "humidityPct": 84,
+      "humidityPct": 89,
       "precipProbabilityPct": 33,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -251,12 +251,12 @@
       "windDirectionDeg": 353,
       "windGustKmh": 35.3,
       "shortwaveRadiationWm2": 336,
-      "capeJkg": 0
+      "capeJkg": 40
     },
     {
       "time": "2026-12-19T11:00",
       "temperatureC": 26.6,
-      "humidityPct": 73,
+      "humidityPct": 74,
       "precipProbabilityPct": 30,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -269,7 +269,7 @@
       "windDirectionDeg": 10,
       "windGustKmh": 34.9,
       "shortwaveRadiationWm2": 544,
-      "capeJkg": 0
+      "capeJkg": 40
     },
     {
       "time": "2026-12-19T12:00",
@@ -287,12 +287,12 @@
       "windDirectionDeg": 11,
       "windGustKmh": 39.2,
       "shortwaveRadiationWm2": 648,
-      "capeJkg": 0
+      "capeJkg": 20
     },
     {
       "time": "2026-12-19T13:00",
       "temperatureC": 28,
-      "humidityPct": 65,
+      "humidityPct": 63,
       "precipProbabilityPct": 20,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -310,7 +310,7 @@
     {
       "time": "2026-12-19T14:00",
       "temperatureC": 27.8,
-      "humidityPct": 65,
+      "humidityPct": 61,
       "precipProbabilityPct": 16,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -328,7 +328,7 @@
     {
       "time": "2026-12-19T15:00",
       "temperatureC": 27.3,
-      "humidityPct": 66,
+      "humidityPct": 63,
       "precipProbabilityPct": 11,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -346,7 +346,7 @@
     {
       "time": "2026-12-19T16:00",
       "temperatureC": 27.2,
-      "humidityPct": 66,
+      "humidityPct": 62,
       "precipProbabilityPct": 8,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -364,7 +364,7 @@
     {
       "time": "2026-12-19T17:00",
       "temperatureC": 26.6,
-      "humidityPct": 68,
+      "humidityPct": 66,
       "precipProbabilityPct": 7,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -395,7 +395,7 @@
       "windDirectionDeg": 20,
       "windGustKmh": 33.5,
       "shortwaveRadiationWm2": 58,
-      "capeJkg": 0
+      "capeJkg": 10
     },
     {
       "time": "2026-12-19T19:00",
@@ -418,7 +418,7 @@
     {
       "time": "2026-12-19T20:00",
       "temperatureC": 25.4,
-      "humidityPct": 75,
+      "humidityPct": 74,
       "precipProbabilityPct": 5,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -436,7 +436,7 @@
     {
       "time": "2026-12-19T21:00",
       "temperatureC": 25.6,
-      "humidityPct": 71,
+      "humidityPct": 70,
       "precipProbabilityPct": 4,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -449,12 +449,12 @@
       "windDirectionDeg": 24,
       "windGustKmh": 36,
       "shortwaveRadiationWm2": 0,
-      "capeJkg": 0
+      "capeJkg": 10
     },
     {
       "time": "2026-12-19T22:00",
       "temperatureC": 25.3,
-      "humidityPct": 69,
+      "humidityPct": 67,
       "precipProbabilityPct": 4,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -467,12 +467,12 @@
       "windDirectionDeg": 22,
       "windGustKmh": 36,
       "shortwaveRadiationWm2": 0,
-      "capeJkg": 0
+      "capeJkg": 10
     },
     {
       "time": "2026-12-19T23:00",
       "temperatureC": 24.9,
-      "humidityPct": 69,
+      "humidityPct": 67,
       "precipProbabilityPct": 6,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -485,7 +485,7 @@
       "windDirectionDeg": 19,
       "windGustKmh": 32.8,
       "shortwaveRadiationWm2": 0,
-      "capeJkg": 0
+      "capeJkg": 10
     },
     {
       "time": "2026-12-20T00:00",
@@ -503,7 +503,7 @@
       "windDirectionDeg": 30,
       "windGustKmh": 31,
       "shortwaveRadiationWm2": 0,
-      "capeJkg": 0
+      "capeJkg": 10
     },
     {
       "time": "2026-12-20T01:00",
@@ -521,7 +521,7 @@
       "windDirectionDeg": 31,
       "windGustKmh": 31.7,
       "shortwaveRadiationWm2": 0,
-      "capeJkg": 0
+      "capeJkg": 10
     },
     {
       "time": "2026-12-20T02:00",
@@ -539,12 +539,12 @@
       "windDirectionDeg": 21,
       "windGustKmh": 30.2,
       "shortwaveRadiationWm2": 0,
-      "capeJkg": 0
+      "capeJkg": 10
     },
     {
       "time": "2026-12-20T03:00",
       "temperatureC": 23.6,
-      "humidityPct": 75,
+      "humidityPct": 74,
       "precipProbabilityPct": 5,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -562,7 +562,7 @@
     {
       "time": "2026-12-20T04:00",
       "temperatureC": 22.8,
-      "humidityPct": 76,
+      "humidityPct": 78,
       "precipProbabilityPct": 2,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -580,7 +580,7 @@
     {
       "time": "2026-12-20T05:00",
       "temperatureC": 22.6,
-      "humidityPct": 76,
+      "humidityPct": 78,
       "precipProbabilityPct": 1,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -598,7 +598,7 @@
     {
       "time": "2026-12-20T06:00",
       "temperatureC": 22.6,
-      "humidityPct": 78,
+      "humidityPct": 80,
       "precipProbabilityPct": 0,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -616,7 +616,7 @@
     {
       "time": "2026-12-20T07:00",
       "temperatureC": 22.9,
-      "humidityPct": 78,
+      "humidityPct": 79,
       "precipProbabilityPct": 0,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -670,7 +670,7 @@
     {
       "time": "2026-12-20T10:00",
       "temperatureC": 27.7,
-      "humidityPct": 64,
+      "humidityPct": 61,
       "precipProbabilityPct": 2,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -683,12 +683,12 @@
       "windDirectionDeg": 62,
       "windGustKmh": 24.5,
       "shortwaveRadiationWm2": 328,
-      "capeJkg": 20
+      "capeJkg": 10
     },
     {
       "time": "2026-12-20T11:00",
       "temperatureC": 28.4,
-      "humidityPct": 57,
+      "humidityPct": 55,
       "precipProbabilityPct": 2,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -719,7 +719,7 @@
       "windDirectionDeg": 64,
       "windGustKmh": 37.4,
       "shortwaveRadiationWm2": 525,
-      "capeJkg": 10
+      "capeJkg": 0
     },
     {
       "time": "2026-12-20T13:00",
@@ -742,7 +742,7 @@
     {
       "time": "2026-12-20T14:00",
       "temperatureC": 28.5,
-      "humidityPct": 56,
+      "humidityPct": 57,
       "precipProbabilityPct": 3,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -755,12 +755,12 @@
       "windDirectionDeg": 62,
       "windGustKmh": 37.1,
       "shortwaveRadiationWm2": 562,
-      "capeJkg": 0
+      "capeJkg": 10
     },
     {
       "time": "2026-12-20T15:00",
       "temperatureC": 28,
-      "humidityPct": 58,
+      "humidityPct": 59,
       "precipProbabilityPct": 5,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -778,7 +778,7 @@
     {
       "time": "2026-12-20T16:00",
       "temperatureC": 27.3,
-      "humidityPct": 60,
+      "humidityPct": 63,
       "precipProbabilityPct": 6,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -796,7 +796,7 @@
     {
       "time": "2026-12-20T17:00",
       "temperatureC": 26.7,
-      "humidityPct": 64,
+      "humidityPct": 67,
       "precipProbabilityPct": 6,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -814,7 +814,7 @@
     {
       "time": "2026-12-20T18:00",
       "temperatureC": 25.7,
-      "humidityPct": 69,
+      "humidityPct": 71,
       "precipProbabilityPct": 5,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -832,7 +832,7 @@
     {
       "time": "2026-12-20T19:00",
       "temperatureC": 25.1,
-      "humidityPct": 71,
+      "humidityPct": 73,
       "precipProbabilityPct": 4,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -845,12 +845,12 @@
       "windDirectionDeg": 53,
       "windGustKmh": 24.1,
       "shortwaveRadiationWm2": 3,
-      "capeJkg": 0
+      "capeJkg": 10
     },
     {
       "time": "2026-12-20T20:00",
       "temperatureC": 24.9,
-      "humidityPct": 72,
+      "humidityPct": 74,
       "precipProbabilityPct": 5,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -868,7 +868,7 @@
     {
       "time": "2026-12-20T21:00",
       "temperatureC": 24.6,
-      "humidityPct": 73,
+      "humidityPct": 74,
       "precipProbabilityPct": 5,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -886,7 +886,7 @@
     {
       "time": "2026-12-20T22:00",
       "temperatureC": 24.4,
-      "humidityPct": 74,
+      "humidityPct": 73,
       "precipProbabilityPct": 6,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -904,7 +904,7 @@
     {
       "time": "2026-12-20T23:00",
       "temperatureC": 24.6,
-      "humidityPct": 73,
+      "humidityPct": 72,
       "precipProbabilityPct": 5,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -922,7 +922,7 @@
     {
       "time": "2026-12-21T00:00",
       "temperatureC": 24.6,
-      "humidityPct": 72,
+      "humidityPct": 71,
       "precipProbabilityPct": 5,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -976,7 +976,7 @@
     {
       "time": "2026-12-21T03:00",
       "temperatureC": 24,
-      "humidityPct": 74,
+      "humidityPct": 73,
       "precipProbabilityPct": 5,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -1012,7 +1012,7 @@
     {
       "time": "2026-12-21T05:00",
       "temperatureC": 23.3,
-      "humidityPct": 78,
+      "humidityPct": 77,
       "precipProbabilityPct": 7,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -1030,7 +1030,7 @@
     {
       "time": "2026-12-21T06:00",
       "temperatureC": 23,
-      "humidityPct": 81,
+      "humidityPct": 80,
       "precipProbabilityPct": 9,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -1048,7 +1048,7 @@
     {
       "time": "2026-12-21T07:00",
       "temperatureC": 23.3,
-      "humidityPct": 82,
+      "humidityPct": 80,
       "precipProbabilityPct": 10,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -1066,7 +1066,7 @@
     {
       "time": "2026-12-21T08:00",
       "temperatureC": 24.4,
-      "humidityPct": 81,
+      "humidityPct": 78,
       "precipProbabilityPct": 11,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -1079,12 +1079,12 @@
       "windDirectionDeg": 58,
       "windGustKmh": 15.1,
       "shortwaveRadiationWm2": 22,
-      "capeJkg": 20
+      "capeJkg": 0
     },
     {
       "time": "2026-12-21T09:00",
       "temperatureC": 26.9,
-      "humidityPct": 73,
+      "humidityPct": 71,
       "precipProbabilityPct": 11,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -1097,12 +1097,12 @@
       "windDirectionDeg": 69,
       "windGustKmh": 18,
       "shortwaveRadiationWm2": 187,
-      "capeJkg": 120
+      "capeJkg": 40
     },
     {
       "time": "2026-12-21T10:00",
       "temperatureC": 28,
-      "humidityPct": 67,
+      "humidityPct": 62,
       "precipProbabilityPct": 12,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -1115,12 +1115,12 @@
       "windDirectionDeg": 80,
       "windGustKmh": 29.2,
       "shortwaveRadiationWm2": 285,
-      "capeJkg": 160
+      "capeJkg": 0
     },
     {
       "time": "2026-12-21T11:00",
       "temperatureC": 27.9,
-      "humidityPct": 68,
+      "humidityPct": 64,
       "precipProbabilityPct": 14,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -1133,12 +1133,12 @@
       "windDirectionDeg": 82,
       "windGustKmh": 34.9,
       "shortwaveRadiationWm2": 313,
-      "capeJkg": 190
+      "capeJkg": 10
     },
     {
       "time": "2026-12-21T12:00",
       "temperatureC": 28.6,
-      "humidityPct": 67,
+      "humidityPct": 63,
       "precipProbabilityPct": 17,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -1151,15 +1151,15 @@
       "windDirectionDeg": 84,
       "windGustKmh": 33.5,
       "shortwaveRadiationWm2": 515,
-      "capeJkg": 260
+      "capeJkg": 20
     },
     {
       "time": "2026-12-21T13:00",
       "temperatureC": 28.4,
-      "humidityPct": 68,
+      "humidityPct": 63,
       "precipProbabilityPct": 20,
-      "precipitationMm": 0.1,
-      "rainMm": 0.1,
+      "precipitationMm": 0,
+      "rainMm": 0,
       "showersMm": 0,
       "cloudCoverPct": 69,
       "cloudLowPct": 59,
@@ -1169,12 +1169,12 @@
       "windDirectionDeg": 85,
       "windGustKmh": 28.4,
       "shortwaveRadiationWm2": 398,
-      "capeJkg": 210
+      "capeJkg": 20
     },
     {
       "time": "2026-12-21T14:00",
       "temperatureC": 28.5,
-      "humidityPct": 67,
+      "humidityPct": 64,
       "precipProbabilityPct": 22,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -1187,12 +1187,12 @@
       "windDirectionDeg": 63,
       "windGustKmh": 27.4,
       "shortwaveRadiationWm2": 481,
-      "capeJkg": 40
+      "capeJkg": 50
     },
     {
       "time": "2026-12-21T15:00",
       "temperatureC": 28,
-      "humidityPct": 68,
+      "humidityPct": 65,
       "precipProbabilityPct": 23,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -1205,12 +1205,12 @@
       "windDirectionDeg": 63,
       "windGustKmh": 27,
       "shortwaveRadiationWm2": 324,
-      "capeJkg": 210
+      "capeJkg": 20
     },
     {
       "time": "2026-12-21T16:00",
       "temperatureC": 28.3,
-      "humidityPct": 67,
+      "humidityPct": 62,
       "precipProbabilityPct": 24,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -1223,12 +1223,12 @@
       "windDirectionDeg": 60,
       "windGustKmh": 30.2,
       "shortwaveRadiationWm2": 379,
-      "capeJkg": 230
+      "capeJkg": 10
     },
     {
       "time": "2026-12-21T17:00",
       "temperatureC": 27.4,
-      "humidityPct": 71,
+      "humidityPct": 68,
       "precipProbabilityPct": 23,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -1241,12 +1241,12 @@
       "windDirectionDeg": 50,
       "windGustKmh": 30.6,
       "shortwaveRadiationWm2": 261,
-      "capeJkg": 220
+      "capeJkg": 100
     },
     {
       "time": "2026-12-21T18:00",
       "temperatureC": 26.6,
-      "humidityPct": 74,
+      "humidityPct": 71,
       "precipProbabilityPct": 22,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -1259,12 +1259,12 @@
       "windDirectionDeg": 62,
       "windGustKmh": 29.2,
       "shortwaveRadiationWm2": 75,
-      "capeJkg": 50
+      "capeJkg": 80
     },
     {
       "time": "2026-12-21T19:00",
       "temperatureC": 25.7,
-      "humidityPct": 78,
+      "humidityPct": 75,
       "precipProbabilityPct": 20,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -1282,7 +1282,7 @@
     {
       "time": "2026-12-21T20:00",
       "temperatureC": 25.9,
-      "humidityPct": 76,
+      "humidityPct": 74,
       "precipProbabilityPct": 17,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -1295,12 +1295,12 @@
       "windDirectionDeg": 62,
       "windGustKmh": 22,
       "shortwaveRadiationWm2": 0,
-      "capeJkg": 190
+      "capeJkg": 60
     },
     {
       "time": "2026-12-21T21:00",
       "temperatureC": 26.2,
-      "humidityPct": 75,
+      "humidityPct": 73,
       "precipProbabilityPct": 14,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -1313,12 +1313,12 @@
       "windDirectionDeg": 59,
       "windGustKmh": 25.6,
       "shortwaveRadiationWm2": 0,
-      "capeJkg": 260
+      "capeJkg": 100
     },
     {
       "time": "2026-12-21T22:00",
       "temperatureC": 25.9,
-      "humidityPct": 76,
+      "humidityPct": 75,
       "precipProbabilityPct": 12,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -1331,12 +1331,12 @@
       "windDirectionDeg": 55,
       "windGustKmh": 23.4,
       "shortwaveRadiationWm2": 0,
-      "capeJkg": 250
+      "capeJkg": 110
     },
     {
       "time": "2026-12-21T23:00",
       "temperatureC": 25.9,
-      "humidityPct": 77,
+      "humidityPct": 76,
       "precipProbabilityPct": 14,
       "precipitationMm": 0,
       "rainMm": 0,
@@ -1349,7 +1349,7 @@
       "windDirectionDeg": 65,
       "windGustKmh": 21.6,
       "shortwaveRadiationWm2": 0,
-      "capeJkg": 240
+      "capeJkg": 110
     }
   ]
 }
