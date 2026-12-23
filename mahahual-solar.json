@@ -1,25 +1,25 @@
 {
   "plantId": "157652",
-  "fetchedAt": "2026-12-23T18:50:14.186Z",
+  "fetchedAt": "2026-12-23T19:00:13.937Z",
   "requestedDate": "2026-12-23",
   "historyTimezone": null,
   "historyTimeNote": "Horas de la gráfica; zona pendiente de validar. No son timestamps UTC.",
-  "realtimeUpdatedAt": "2026-12-23T18:45:23Z",
+  "realtimeUpdatedAt": "2026-12-23T18:57:43Z",
   "flowMeasuredAt": null,
-  "pvPowerW": 0,
-  "loadPowerW": 0,
-  "socPct": 0,
-  "batteryPowerReportedW": 0,
+  "pvPowerW": 5624,
+  "loadPowerW": 3380,
+  "socPct": 68,
+  "batteryPowerReportedW": 2048,
   "batteryToLoad": false,
-  "toBattery": false,
+  "toBattery": true,
   "gridPowerReportedW": 0,
   "generatorPowerW": 0,
   "generatorOn": true,
   "bmsCommFault": false,
-  "pvEnergyTodayKwh": 1,
-  "pvEnergyMonthKwh": 687.9,
-  "pvEnergyYearKwh": 5044.2,
-  "pvEnergyTotalKwh": 5044.2,
+  "pvEnergyTodayKwh": 4.5,
+  "pvEnergyMonthKwh": 691.4,
+  "pvEnergyYearKwh": 5047.7,
+  "pvEnergyTotalKwh": 5047.7,
   "series": [
     {
       "label": "PV",
@@ -743,6 +743,11 @@
         {
           "time": "12:20",
           "value": 0,
+          "updateTime": null
+        },
+        {
+          "time": "13:55",
+          "value": 5624,
           "updateTime": null
         }
       ]
@@ -1470,6 +1475,11 @@
           "time": "12:20",
           "value": 3627,
           "updateTime": null
+        },
+        {
+          "time": "13:55",
+          "value": -2048,
+          "updateTime": null
         }
       ]
     },
@@ -2195,6 +2205,11 @@
         {
           "time": "12:20",
           "value": 69,
+          "updateTime": null
+        },
+        {
+          "time": "13:55",
+          "value": 68,
           "updateTime": null
         }
       ]
@@ -2922,6 +2937,11 @@
           "time": "12:20",
           "value": 0,
           "updateTime": null
+        },
+        {
+          "time": "13:55",
+          "value": 0,
+          "updateTime": null
         }
       ]
     },
@@ -3647,6 +3667,11 @@
         {
           "time": "12:20",
           "value": 3510,
+          "updateTime": null
+        },
+        {
+          "time": "13:55",
+          "value": 3380,
           "updateTime": null
         }
       ]
