@@ -1,25 +1,25 @@
 {
   "plantId": "157652",
-  "fetchedAt": "2026-12-24T12:00:14.155Z",
+  "fetchedAt": "2026-12-24T12:10:17.927Z",
   "requestedDate": "2026-12-24",
   "historyTimezone": null,
   "historyTimeNote": "Horas de la gráfica; zona pendiente de validar. No son timestamps UTC.",
-  "realtimeUpdatedAt": "2026-12-24T11:57:43Z",
+  "realtimeUpdatedAt": "2026-12-24T12:07:43Z",
   "flowMeasuredAt": null,
-  "pvPowerW": 44,
-  "loadPowerW": 580,
+  "pvPowerW": 52,
+  "loadPowerW": 560,
   "socPct": 59,
-  "batteryPowerReportedW": 643,
+  "batteryPowerReportedW": 615,
   "batteryToLoad": true,
   "toBattery": false,
   "gridPowerReportedW": 0,
   "generatorPowerW": 0,
   "generatorOn": true,
   "bmsCommFault": false,
-  "pvEnergyTodayKwh": 0,
-  "pvEnergyMonthKwh": 705.8,
-  "pvEnergyYearKwh": 5062.1,
-  "pvEnergyTotalKwh": 5062.1,
+  "pvEnergyTodayKwh": 0.1,
+  "pvEnergyMonthKwh": 705.9,
+  "pvEnergyYearKwh": 5062.2,
+  "pvEnergyTotalKwh": 5062.2,
   "series": [
     {
       "label": "PV",
@@ -438,6 +438,16 @@
         {
           "time": "06:55",
           "value": 44,
+          "updateTime": null
+        },
+        {
+          "time": "07:00",
+          "value": 46,
+          "updateTime": null
+        },
+        {
+          "time": "07:05",
+          "value": 52,
           "updateTime": null
         }
       ]
@@ -860,6 +870,16 @@
           "time": "06:55",
           "value": 643,
           "updateTime": null
+        },
+        {
+          "time": "07:00",
+          "value": 654,
+          "updateTime": null
+        },
+        {
+          "time": "07:05",
+          "value": 615,
+          "updateTime": null
         }
       ]
     },
@@ -1279,6 +1299,16 @@
         },
         {
           "time": "06:55",
+          "value": 59,
+          "updateTime": null
+        },
+        {
+          "time": "07:00",
+          "value": 59,
+          "updateTime": null
+        },
+        {
+          "time": "07:05",
           "value": 59,
           "updateTime": null
         }
@@ -1702,6 +1732,16 @@
           "time": "06:55",
           "value": 0,
           "updateTime": null
+        },
+        {
+          "time": "07:00",
+          "value": 0,
+          "updateTime": null
+        },
+        {
+          "time": "07:05",
+          "value": 0,
+          "updateTime": null
         }
       ]
     },
@@ -2122,6 +2162,16 @@
         {
           "time": "06:55",
           "value": 580,
+          "updateTime": null
+        },
+        {
+          "time": "07:00",
+          "value": 590,
+          "updateTime": null
+        },
+        {
+          "time": "07:05",
+          "value": 560,
           "updateTime": null
         }
       ]
