@@ -20,7 +20,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, urllib.request, datetime, pathlib, math
-          url = "https://marine-api.open-meteo.com/v1/marine?latitude=18.65847&longitude=-87.72628&hourly=wave_height%2Cwave_direction%2Cwave_period%2Cwind_wave_height%2Cswell_wave_height&timezone=America%2FCancun&forecast_days=3"
+          url = "https://marine-api.open-meteo.com/v1/marine?latitude=18.65847&longitude=-87.72628&hourly=wave_height%2Cwave_direction%2Cwave_period%2Cwind_wave_height%2Cswell_wave_height%2Csea_level_height_msl%2Cinvert_barometer_height%2Cocean_current_velocity%2Cocean_current_direction&timezone=America%2FCancun&forecast_days=3"
           with urllib.request.urlopen(url, timeout=30) as response:
               d = json.load(response)
           assert d["utc_offset_seconds"] == -18000
@@ -29,6 +29,24 @@ jobs:
           for key in ("wave_height","wave_direction","wave_period","wind_wave_height","swell_wave_height"):
               assert len(h[key]) == 72 and all(isinstance(v,(int,float)) and math.isfinite(v) for v in h[key])
           assert d["timezone"] == "America/Cancun"
+          optional_units = {
+              "sea_level_height_msl": "m",
+              "invert_barometer_height": "m",
+              "ocean_current_velocity": "km/h",
+              "ocean_current_direction": "°",
+          }
+          units = d["hourly_units"]
+          for key, expected_unit in optional_units.items():
+              values = h.get(key, [None] * 72)
+              if units.get(key, expected_unit) != expected_unit:
+                  raise ValueError(f"Unexpected unit for {key}")
+              if not isinstance(values, list) or len(values) != 72 or any(
+                  value is not None and (type(value) not in (int, float) or not math.isfinite(value))
+                  for value in values
+              ):
+                  raise ValueError(f"Invalid optional series: {key}")
+              h[key] = values
+              units[key] = expected_unit
           out = dict(status="operational", source="Open-Meteo Marine", requestedLatitude=18.65847, requestedLongitude=-87.72628, generatedAtUtc=datetime.datetime.now(datetime.timezone.utc).isoformat(), **d)
           pathlib.Path("mahahual-marine.json").write_text(json.dumps(out, indent=2, allow_nan=False)+"\n")
           PY
