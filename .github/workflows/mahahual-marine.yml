@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths: ['.github/workflows/mahahual-marine.yml']
   schedule:
-    - cron: '15 * * * *'
+    - cron: '37 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
