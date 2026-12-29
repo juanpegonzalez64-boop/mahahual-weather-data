@@ -1,0 +1,86 @@
+name: Mahahual marine shadow validation
+on:
+  push:
+    branches: [main]
+    paths: ['mahahual-weather.json']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mahahual-marine-shadow
+  cancel-in-progress: false
+
+jobs:
+  hourly-shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      START_UTC: '2026-12-29T01:00:00.000Z'
+      END_UTC: '2026-12-30T01:00:00.000Z'
+      EVENT_UTC: ${{ github.event.head_commit.timestamp }}
+      EVENT_SHA: ${{ github.sha }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify one atomic test reservation per UTC hour
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures
+          import datetime as dt
+          import json
+          import os
+          import urllib.error
+          import urllib.request
+
+          def stamp(value):
+              return dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+          def slot(time):
+              return time.astimezone(dt.timezone.utc).replace(minute=0, second=0, microsecond=0)
+
+          current = dt.datetime.now(dt.timezone.utc)
+          event = stamp(os.environ["EVENT_UTC"])
+          start = stamp(os.environ["START_UTC"])
+          end = stamp(os.environ["END_UTC"])
+          print(f"LAND_TRIGGER sha={os.environ['EVENT_SHA']} event_utc={event.isoformat()} start_utc={current.isoformat()}")
+          if not start <= current < end or not start <= event < end:
+              print("OUTSIDE_VALIDATION_WINDOW")
+              raise SystemExit(0)
+          if slot(event) != slot(current):
+              print("STALE_EVENT")
+              raise SystemExit(0)
+
+          label = f"mahahual-marine-shadow/{slot(start):%Y%m%dT%H}/{slot(current):%Y%m%dT%H}"
+          api = os.environ["GITHUB_API_URL"] + "/repos/" + os.environ["GITHUB_REPOSITORY"]
+          headers = {
+              "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+              "Accept": "application/vnd.github+json",
+              "X-GitHub-Api-Version": "2022-11-28",
+          }
+
+          def call(path, body=None):
+              data = None if body is None else json.dumps(body).encode()
+              req = urllib.request.Request(api + path, data=data, headers=headers)
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as response:
+                      return response.status
+              except urllib.error.HTTPError as error:
+                  return error.code
+
+          ref_path = "/git/ref/tags/" + label
+          status = call(ref_path)
+          if status == 200:
+              print(f"ALREADY_RESERVED {label}")
+              raise SystemExit(0)
+          if status != 404:
+              raise RuntimeError(f"Unexpected GitHub ref read status: {status}")
+
+          def contend(_):
+              return call("/git/refs", {"ref": "refs/tags/" + label, "sha": os.environ["EVENT_SHA"]})
+
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+              statuses = sorted(pool.map(contend, range(2)))
+          if statuses not in ([201, 409], [201, 422]) or call(ref_path) != 200:
+              raise RuntimeError(f"Atomic reservation not confirmed: {statuses}")
+          print(f"ONE_SHADOW_RESERVATION {label} statuses={statuses} marine_requests=0")
+          PY
