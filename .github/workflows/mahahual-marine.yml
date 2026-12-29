@@ -10,6 +10,8 @@ permissions:
   contents: write
 jobs:
   validate:
+    # Pausa temporal durante la validación de 24 horas sin consultas.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
