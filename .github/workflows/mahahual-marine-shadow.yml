@@ -1,86 +1,143 @@
-name: Mahahual marine shadow validation
+name: Mahahual marine forecast from terrestrial updates
 on:
   push:
     branches: [main]
-    paths: ['mahahual-weather.json']
+    paths: ['mahahual-weather.json', '.github/workflows/mahahual-marine-shadow.yml']
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: mahahual-marine-shadow
+  group: mahahual-marine-terrestrial
   cancel-in-progress: false
 
 jobs:
-  hourly-shadow:
+  publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
-    env:
-      START_UTC: '2026-12-29T01:00:00.000Z'
-      END_UTC: '2026-12-30T01:00:00.000Z'
-      EVENT_UTC: ${{ github.event.head_commit.timestamp }}
-      EVENT_SHA: ${{ github.sha }}
-      GH_TOKEN: ${{ github.token }}
+    timeout-minutes: 5
     steps:
-      - name: Verify one atomic test reservation per UTC hour
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Reserve this UTC hour before requesting Open-Meteo
+        id: reserve
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_UTC: ${{ github.event.head_commit.timestamp }}
         run: |
           python3 - <<'PY'
-          import concurrent.futures
           import datetime as dt
           import json
           import os
+          from pathlib import Path
           import urllib.error
           import urllib.request
 
-          def stamp(value):
+          def parse(value):
               return dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
 
-          def slot(time):
-              return time.astimezone(dt.timezone.utc).replace(minute=0, second=0, microsecond=0)
-
-          current = dt.datetime.now(dt.timezone.utc)
-          event = stamp(os.environ["EVENT_UTC"])
-          start = stamp(os.environ["START_UTC"])
-          end = stamp(os.environ["END_UTC"])
-          print(f"LAND_TRIGGER sha={os.environ['EVENT_SHA']} event_utc={event.isoformat()} start_utc={current.isoformat()}")
-          if not start <= current < end or not start <= event < end:
-              print("OUTSIDE_VALIDATION_WINDOW")
-              raise SystemExit(0)
-          if slot(event) != slot(current):
+          now = dt.datetime.now(dt.timezone.utc)
+          slot = now.strftime("%Y%m%dT%H")
+          published = parse(json.loads(Path("mahahual-marine.json").read_text())["generatedAtUtc"])
+          age = (now - published).total_seconds() / 60
+          print(f"MARINE_FRESHNESS utc={now.isoformat()} generated={published.isoformat()} age_minutes={age:.2f}")
+          if age >= 90:
+              print(f"::warning::Marine forecast age is {age:.1f} minutes")
+          if os.environ["GITHUB_EVENT_NAME"] == "push" and parse(os.environ["EVENT_UTC"]).astimezone(
+              dt.timezone.utc
+          ).strftime("%Y%m%dT%H") != slot:
               print("STALE_EVENT")
               raise SystemExit(0)
 
-          label = f"mahahual-marine-shadow/{slot(start):%Y%m%dT%H}/{slot(current):%Y%m%dT%H}"
+          ref = "mahahual-marine-hour/" + slot
           api = os.environ["GITHUB_API_URL"] + "/repos/" + os.environ["GITHUB_REPOSITORY"]
           headers = {
               "Authorization": "Bearer " + os.environ["GH_TOKEN"],
               "Accept": "application/vnd.github+json",
-              "X-GitHub-Api-Version": "2022-11-28",
           }
 
-          def call(path, body=None):
-              data = None if body is None else json.dumps(body).encode()
-              req = urllib.request.Request(api + path, data=data, headers=headers)
+          def call(path, payload=None):
+              req = urllib.request.Request(
+                  api + path, data=None if payload is None else json.dumps(payload).encode(), headers=headers
+              )
               try:
                   with urllib.request.urlopen(req, timeout=20) as response:
                       return response.status
-              except urllib.error.HTTPError as error:
-                  return error.code
+              except urllib.error.HTTPError as exc:
+                  return exc.code
 
-          ref_path = "/git/ref/tags/" + label
+          ref_path = "/git/ref/tags/" + ref
           status = call(ref_path)
           if status == 200:
-              print(f"ALREADY_RESERVED {label}")
+              print(f"ALREADY_RESERVED {slot}")
               raise SystemExit(0)
           if status != 404:
-              raise RuntimeError(f"Unexpected GitHub ref read status: {status}")
-
-          def contend(_):
-              return call("/git/refs", {"ref": "refs/tags/" + label, "sha": os.environ["EVENT_SHA"]})
-
-          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
-              statuses = sorted(pool.map(contend, range(2)))
-          if statuses not in ([201, 409], [201, 422]) or call(ref_path) != 200:
-              raise RuntimeError(f"Atomic reservation not confirmed: {statuses}")
-          print(f"ONE_SHADOW_RESERVATION {label} statuses={statuses} marine_requests=0")
+              raise RuntimeError(f"Unexpected reference read status: {status}")
+          status = call("/git/refs", {"ref": "refs/tags/" + ref, "sha": os.environ["GITHUB_SHA"]})
+          if status in (409, 422) and call(ref_path) == 200:
+              print(f"ALREADY_RESERVED {slot}")
+              raise SystemExit(0)
+          if status != 201:
+              raise RuntimeError(f"Hourly reservation failed: {status}")
+          print(f"MARINE_RESERVED {slot}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"allowed=true\nslot={slot}\n")
           PY
+      - name: Fetch and validate marine forecast
+        if: steps.reserve.outputs.allowed == 'true'
+        env:
+          RESERVED_HOUR: ${{ steps.reserve.outputs.slot }}
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, datetime, pathlib, math
+          url = "https://marine-api.open-meteo.com/v1/marine?latitude=18.65847&longitude=-87.72628&hourly=wave_height%2Cwave_direction%2Cwave_period%2Cwind_wave_height%2Cswell_wave_height%2Csea_level_height_msl%2Cinvert_barometer_height%2Cocean_current_velocity%2Cocean_current_direction&timezone=America%2FCancun&forecast_days=3"
+          import os
+          if datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H") != os.environ["RESERVED_HOUR"]:
+              raise SystemExit("Reservation expired before request")
+          print("MARINE_REQUEST_COUNT=1")
+          with urllib.request.urlopen(url, timeout=30) as response:
+              d = json.load(response)
+          assert d["utc_offset_seconds"] == -18000
+          h = d["hourly"]
+          times = [datetime.datetime.strptime(t, "%Y-%m-%dT%H:%M") for t in h["time"]]
+          assert len(times) == 72 and all(t.minute == 0 for t in times)
+          assert all(b - a == datetime.timedelta(hours=1) for a, b in zip(times, times[1:]))
+          assert (d["latitude"], d["longitude"]) == (18.666672, -87.666664)
+          current = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-5)))
+          assert current.replace(minute=0, second=0, microsecond=0, tzinfo=None) in times
+          for key in ("wave_height","wave_direction","wave_period","wind_wave_height","swell_wave_height"):
+              assert len(h[key]) == 72 and all(isinstance(v,(int,float)) and math.isfinite(v) for v in h[key])
+          assert d["timezone"] == "America/Cancun"
+          optional_units = {
+              "sea_level_height_msl": "m",
+              "invert_barometer_height": "m",
+              "ocean_current_velocity": "km/h",
+              "ocean_current_direction": "°",
+          }
+          units = d["hourly_units"]
+          for key, expected_unit in optional_units.items():
+              values = h.get(key, [None] * 72)
+              if units.get(key, expected_unit) != expected_unit:
+                  raise ValueError(f"Unexpected unit for {key}")
+              if not isinstance(values, list) or len(values) != 72 or any(
+                  value is not None and (type(value) not in (int, float) or not math.isfinite(value))
+                  for value in values
+              ):
+                  raise ValueError(f"Invalid optional series: {key}")
+              h[key] = values
+              units[key] = expected_unit
+          out = dict(status="operational", source="Open-Meteo Marine", requestedLatitude=18.65847, requestedLongitude=-87.72628, generatedAtUtc=datetime.datetime.now(datetime.timezone.utc).isoformat(), **d)
+          pathlib.Path("mahahual-marine.json").write_text(json.dumps(out, indent=2, allow_nan=False)+"\n")
+          PY
+      - name: Commit only marine data to main
+        if: steps.reserve.outputs.allowed == 'true'
+        run: |
+          test "$(git branch --show-current)" = main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- mahahual-marine.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update mahahual-marine.json"
+          git pull --rebase origin main
+          git push origin HEAD:refs/heads/main
