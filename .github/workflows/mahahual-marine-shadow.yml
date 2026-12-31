@@ -139,5 +139,18 @@ jobs:
           git add -- mahahual-marine.json
           git diff --cached --quiet && exit 0
           git commit -m "Update mahahual-marine.json"
-          git pull --rebase origin main
-          git push origin HEAD:refs/heads/main
+          # A separate data publisher can advance main between pull and push.
+          # Retry only the push of the already fetched forecast, never the API request.
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main
+            if git push origin HEAD:refs/heads/main; then
+              echo "MARINE_PUSH_OK attempt=$attempt"
+              exit 0
+            fi
+            if [ "$attempt" -lt 5 ]; then
+              echo "MARINE_PUSH_RETRY attempt=$attempt"
+              sleep "$((attempt * 2))"
+            fi
+          done
+          echo "::error::Marine publication failed after five push attempts"
+          exit 1
